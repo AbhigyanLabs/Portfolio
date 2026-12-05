@@ -10,7 +10,7 @@ Personal portfolio showcasing my background, technical skills, selected projects
 
 I'm an Information Technology graduate from G. L. Bajaj Institute of Technology & Management (2026), interested in Java, backend development, and full-stack web applications.
 
-I currently work full-time as an Associate Solution Engineer at FarEye Technologies.
+I currently work as an Associate Solution Engineer at FarEye Technologies.
 
 ## Featured Projects
 
