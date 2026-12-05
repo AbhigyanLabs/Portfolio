@@ -59,14 +59,14 @@ window.addEventListener("scroll", () => {
     siteNav.classList.toggle("scrolled", window.scrollY > 12);
 }, { passive: true });
 
-let savedTheme = "light";
+let savedTheme = null;
 try {
-    savedTheme = localStorage.getItem("theme") || "light";
+    savedTheme = localStorage.getItem("theme");
 } catch (error) {
-    savedTheme = "light";
+    savedTheme = null;
 }
 
-if (!localStorage.getItem?.("theme") && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-    savedTheme = "dark";
+if (!savedTheme) {
+    savedTheme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 setTheme(savedTheme);
