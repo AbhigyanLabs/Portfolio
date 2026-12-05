@@ -1,351 +1,706 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Abhigyan Singh is an Information Technology graduate and software engineer focused on Java, backend development, and full-stack web applications.">
+    <meta name="description" content="Abhigyan Singh is an Information Technology graduate and Java-focused full-stack developer. Explore his experience, technical skills, and projects.">
     <meta name="author" content="Abhigyan Singh">
-    <title>Abhigyan Singh | Software Engineer &amp; Full-Stack Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./tailwind.config.js"></script>
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Abhigyan Singh | Java &amp; Full-Stack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Ovo&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --surface-soft: #eef1f8;
+            --text: #172033;
+            --muted: #65718a;
+            --line: rgba(34, 47, 75, .12);
+            --accent: #6558f5;
+            --accent-dark: #5044dc;
+            --accent-soft: rgba(101, 88, 245, .10);
+            --teal: #16a995;
+            --nav-bg: rgba(246, 247, 251, .82);
+            --shadow: 0 22px 60px rgba(28, 39, 75, .09);
+            --card-shadow: 0 12px 34px rgba(28, 39, 75, .06);
+        }
+
+        html.dark {
+            color-scheme: dark;
+            --bg: #0b1020;
+            --surface: #121a2d;
+            --surface-soft: #18233a;
+            --text: #edf2ff;
+            --muted: #a8b4cc;
+            --line: rgba(224, 232, 255, .13);
+            --accent: #a59aff;
+            --accent-dark: #8b7cff;
+            --accent-soft: rgba(165, 154, 255, .13);
+            --teal: #5bd8c3;
+            --nav-bg: rgba(11, 16, 32, .84);
+            --shadow: 0 22px 60px rgba(0, 0, 0, .24);
+            --card-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+        body {
+            margin: 0;
+            min-width: 320px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 8% 8%, rgba(101, 88, 245, .08), transparent 25rem),
+                radial-gradient(circle at 94% 28%, rgba(22, 169, 149, .07), transparent 25rem),
+                var(--bg);
+            color: var(--text);
+            font-family: "Outfit", sans-serif;
+            line-height: 1.65;
+            transition: background .25s ease, color .25s ease;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+        button { cursor: pointer; }
+        img { display: block; max-width: 100%; }
+
+        .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+        .site-nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 1px solid transparent;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: box-shadow .2s ease, border-color .2s ease;
+        }
+        .site-nav.scrolled { border-color: var(--line); box-shadow: 0 8px 30px rgba(20, 30, 60, .06); }
+        .nav-inner {
+            width: min(1160px, calc(100% - 48px));
+            min-height: 76px;
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+        .brand-mark {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6 58%, #26b8a6);
+            box-shadow: 0 7px 18px rgba(101, 88, 245, .22);
+            font-size: 15px;
+        }
+        .brand-name { font-size: 17px; }
+        .nav-links { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
+        .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s ease; }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .theme-toggle, .menu-toggle {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--text);
+            background: var(--surface);
+            font-size: 19px;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+        .theme-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .nav-contact {
+            padding: 10px 18px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .nav-contact:hover { background: var(--accent-soft); border-color: var(--accent); }
+        .menu-toggle { display: none; }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 76px;
+            right: 24px;
+            z-index: 110;
+            width: min(280px, calc(100vw - 48px));
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            transform: translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease, transform .2s ease;
+        }
+        .mobile-menu.is-open { display: block; opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .mobile-menu a { display: block; padding: 11px 13px; border-radius: 11px; color: var(--muted); font-weight: 500; }
+        .mobile-menu a:hover { color: var(--accent); background: var(--accent-soft); }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+            align-items: center;
+            gap: 68px;
+            padding-top: 150px;
+            padding-bottom: 78px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 19px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 25px; height: 2px; border-radius: 4px; background: var(--accent); }
+        .hero h1 {
+            max-width: 690px;
+            margin: 0;
+            font-size: clamp(42px, 5.5vw, 68px);
+            line-height: 1.07;
+            letter-spacing: -.055em;
+            font-weight: 700;
+        }
+        .gradient-text {
+            background: linear-gradient(100deg, var(--accent) 5%, #8b5cf6 48%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-copy { max-width: 670px; }
+        .hero-description { max-width: 600px; margin: 24px 0 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .button:hover { transform: translateY(-2px); }
+        .button-primary {
+            color: #fff;
+            border-color: transparent;
+            background: linear-gradient(110deg, var(--accent), #8b5cf6);
+            box-shadow: 0 10px 22px rgba(101, 88, 245, .22);
+        }
+        .button-primary:hover { box-shadow: 0 14px 28px rgba(101, 88, 245, .30); }
+        .button-secondary { background: var(--surface); }
+        .button-secondary:hover { background: var(--accent-soft); }
+        .text-link { color: var(--accent); font-size: 14px; font-weight: 600; }
+        .social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 21px; margin-top: 25px; }
+        .social-row a { color: var(--muted); font-size: 13px; font-weight: 600; }
+        .social-row a:hover { color: var(--accent); }
+
+        .hero-visual { position: relative; width: min(100%, 390px); justify-self: center; }
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            padding: 9px;
+            border: 1px solid var(--line);
+            border-radius: 34px;
+            background: linear-gradient(145deg, var(--surface), var(--surface-soft));
+            box-shadow: var(--shadow);
+            transform: rotate(2deg);
+        }
+        .photo-frame img { width: 100%; height: 420px; object-fit: cover; object-position: center 32%; border-radius: 26px; }
+        .photo-glow {
+            position: absolute;
+            inset: 12% -10% -9% 12%;
+            z-index: -1;
+            border-radius: 40px;
+            background: linear-gradient(135deg, rgba(101, 88, 245, .35), rgba(22, 169, 149, .22));
+            filter: blur(35px);
+        }
+        .float-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .float-card small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; }
+        .float-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(22, 169, 149, .12); }
+        .float-one { top: 45px; left: -45px; }
+        .float-two { right: -42px; bottom: 44px; }
+
+        .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 32px; }
+        .fact {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px 19px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+        }
+        .fact-icon {
+            display: grid;
+            flex: 0 0 39px;
+            width: 39px;
+            height: 39px;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .fact strong { display: block; font-size: 13px; line-height: 1.3; }
+        .fact span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+        .section { padding-top: 92px; padding-bottom: 92px; }
+        .section-heading { max-width: 690px; margin-bottom: 35px; }
+        .section-heading.center { margin-inline: auto; text-align: center; }
+        .section-heading .eyebrow { margin-bottom: 12px; }
+        .section-heading h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
+        .section-heading p { margin: 13px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+        .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: stretch; }
+        .about-panel, .info-panel, .skill-card, .project-card, .contact-panel {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--surface);
+            box-shadow: var(--card-shadow);
+        }
+        .about-panel { padding: 30px; }
+        .about-panel p { margin: 0 0 17px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+        .about-panel p:last-of-type { margin-bottom: 0; }
+        .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            background: var(--surface-soft);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .about-side { display: grid; gap: 15px; }
+        .info-panel { padding: 23px 25px; }
+        .info-label { margin: 0 0 9px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .info-panel h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+        .info-panel .meta { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+        .info-panel .detail { margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .skill-card { padding: 22px; }
+        .skill-card h3 { margin: 0 0 14px; font-size: 16px; }
+        .skill-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+        .skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+        .skill-chips span { padding: 6px 9px; border-radius: 9px; background: var(--surface-soft); color: var(--muted); font-size: 11px; font-weight: 600; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .project-card { overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: rgba(101, 88, 245, .4); }
+        .project-visual { position: relative; height: 205px; overflow: hidden; background-color: var(--surface-soft); background-position: center; background-size: cover; }
+        .project-visual::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10, 16, 32, .24)); }
+        .project-number { position: absolute; top: 14px; left: 15px; z-index: 1; padding: 5px 9px; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; color: white; background: rgba(12, 17, 31, .42); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+        .project-body { padding: 22px; }
+        .project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .project-title-row h3 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+        .project-type { color: var(--teal); font-size: 11px; font-weight: 700; }
+        .project-body p { min-height: 51px; margin: 10px 0 15px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .project-tags span { padding: 5px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 600; }
+        .project-links { display: flex; gap: 17px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+        .project-links a { color: var(--text); font-size: 12px; font-weight: 700; }
+        .project-links a:hover { color: var(--accent); }
+
+        .contact-panel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 35px; padding: 34px; background: linear-gradient(135deg, var(--surface), var(--surface-soft)); }
+        .contact-copy h2 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -.04em; }
+        .contact-copy p { margin: 15px 0 22px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+        .contact-detail { display: flex; flex-direction: column; gap: 10px; }
+        .contact-detail a { color: var(--accent); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+        .contact-form { display: grid; gap: 12px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            outline: none;
+            color: var(--text);
+            background: var(--bg);
+            font-size: 13px;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .contact-form textarea { min-height: 135px; resize: vertical; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--muted); }
+        .contact-form button { justify-self: start; border: 0; }
+
+        .site-footer { padding: 27px 0 35px; border-top: 1px solid var(--line); }
+        .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+        .footer-brand { font-size: 14px; font-weight: 700; }
+        .footer-note { color: var(--muted); font-size: 12px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        .footer-links a { color: var(--muted); font-size: 12px; font-weight: 600; }
+        .footer-links a:hover { color: var(--accent); }
+
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        @media (max-width: 980px) {
+            .nav-links { gap: 18px; }
+            .hero { gap: 38px; }
+            .float-one { left: -18px; }
+            .float-two { right: -18px; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 760px) {
+            .nav-inner, .container { width: min(100% - 36px, 620px); }
+            .nav-links, .nav-contact { display: none; }
+            .menu-toggle { display: grid; }
+            .hero { grid-template-columns: 1fr; gap: 42px; padding-top: 125px; padding-bottom: 52px; text-align: center; }
+            .hero-copy { margin-inline: auto; }
+            .hero .eyebrow { justify-content: center; }
+            .hero h1, .hero-description { margin-inline: auto; }
+            .hero-actions, .social-row { justify-content: center; }
+            .hero-visual { width: min(78%, 340px); }
+            .photo-frame img { height: 355px; }
+            .quick-facts { grid-template-columns: 1fr; }
+            .section { padding-top: 68px; padding-bottom: 68px; }
+            .about-grid, .contact-panel { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr 1fr; }
+            .contact-panel { gap: 24px; padding: 25px; }
+        }
+        @media (max-width: 520px) {
+            .brand-name { font-size: 15px; }
+            .hero h1 { font-size: 43px; }
+            .hero-description { font-size: 15px; }
+            .hero-visual { width: min(83%, 300px); }
+            .photo-frame img { height: 315px; }
+            .float-card { padding: 9px 11px; font-size: 10px; }
+            .float-one { top: 28px; left: -25px; }
+            .float-two { right: -22px; bottom: 28px; }
+            .section { padding-top: 58px; padding-bottom: 58px; }
+            .section-heading h2 { font-size: 34px; }
+            .about-panel, .info-panel, .skill-card { padding: 20px; }
+            .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+            .project-visual { height: 190px; }
+            .project-body p { min-height: 0; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-inner { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+    </style>
 </head>
-
-<body class="overflow-x-hidden font-Outfit leading-8 dark:bg-darkTheme dark:text-white">
-
-    <div class="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden">
-        <img src="./images/header-bg-color.png" alt="" class="w-full">
-    </div>
-
-    <nav class="w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50">
-
-        <img src="./images/logo.png" alt="Logo" class="w-28 cursor-pointer mr-14 dark:hidden">
-
-        <img src="./images/logo_dark.png" alt="Logo" class="w-28 cursor-pointer mr-14 hidden dark:block">
-
-        <ul
-            class="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 bg-white shadow-sm bg-opacity-50 font:Ovo dark:border dark:border-white/50 dark:bg-transparent">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#services">Expertise</a></li>
-            <li><a href="#work">My Work</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <div class="flex items-center gap-4">
-            <button onclick="toggleTheme()">
-                <img src="./images/moon_icon.png" alt="" class="w-6 dark:hidden">
-                <img src="./images/sun_icon.png" alt="" class="w-6 hidden dark:block">
-            </button>
-
-            <a href="#contact"
-                class="hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 font:Ovo dark:border-white/50">
-                Contact
-                <img src="./images/arrow-icon.png" alt="" class="w-3 dark:hidden">
-                <img src="./images/arrow-icon-dark.png" alt="" class="w-3 hidden dark:block">
+<body>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="#top" aria-label="Abhigyan Singh, home">
+                <span class="brand-mark">AS</span>
+                <span class="brand-name">Abhigyan Singh</span>
             </a>
 
-            <button class="block md:hidden ml-3" onclick="openMenu()">
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#work">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
 
-                <img src="./images/menu-black.png" alt="" class="w-6 dark:hidden">
-                <img src="./images/menu-white.png" alt="" class="w-6 hidden dark:block">
-
-            </button>
-        </div>
-
-        <!-- mobile menu -->
-        <ul id="sideMenu"
-            class="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 font-Ovo dark:bg-darkHover dark:text-white">
-            <div class="absolute right-6 top-6" onclick="closeMenu()">
-                <img src="./images/close-black.png" alt="" class="w-5 cursor-pointer dark:hidden">
-                <img src="./images/close-white.png" alt="" class="w-5 cursor-pointer hidden dark:block">
+            <div class="nav-actions">
+                <a class="nav-contact" href="#contact">Let’s connect ↗</a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+                    <span id="themeIcon" aria-hidden="true">☾</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <span aria-hidden="true">☰</span>
+                </button>
             </div>
-
-            <li><a href="#top" onclick="closeMenu()">Home</a></li>
-            <li><a href="#about" onclick="closeMenu()">About me</a></li>
-            <li><a href="#services" onclick="closeMenu()">Expertise</a></li>
-            <li><a href="#work" onclick="closeMenu()">My Work</a></li>
-            <li><a href="#contact" onclick="closeMenu()">Contact me</a></li>
-        </ul>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#work">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
     </nav>
 
-    <!-- header -->
-    <div class="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4">
-        <img src="./images/profile-img.png" alt="" class="rounded-full w-32">
-        <h3 class="flex items-end gap-2 text-xl md:text-2xl mb-3 font-Ovo">Hi! I’m Abhigyan Singh <img
-                src="./images/hand-icon.png" alt="" class="w-6"></h3>
-        <h1 class="text-3xl sm:text-6xl lg:text-[66px] font-Ovo">Java &amp; Full-Stack Developer</h1>
-        <p class="max-w-2xl mx-auto font-Ovo">I’m an Information Technology graduate focused on Java, backend
-            development, and building practical full-stack web applications. I enjoy solving problems, learning new
-            technologies, and turning ideas into useful products.</p>
-
-        <div class="flex flex-col sm:flex-row items-center gap-4 mt-4">
-            <a href="#contact"
-                class="px-10 py-3 border rounded-full bg-gradient-to-r from-[#b820e6] to-[#da7d20] text-white flex items-center gap-2 dark:border-transparent ">
-                Contact me <img src="./images/right-arrow-white.png" alt="" class="w-4">
-            </a>
-            <a href="./images/Abhigyan.pdf" download
-                class="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white dark:text-black">
-                My Resume <img src="./images/download-icon.png" alt="" class="w-4">
-            </a>
-        </div>
-    </div>
-
-    <!-- about me -->
-    <div id="about" class="w-full px-[1%] py-10 scroll-mt-10">
-        <h4 class="text-center mb-2 text-lg font-Ovo">Introduction</h4>
-        <h2 class="text-center text-5xl font-Ovo">About Me</h2>
-
-
-        <div class="flex w-full flex-col lg:flex-row items-center gap-10 lg:gap-20 my-20">
-            <div class="max-w-max mx-auto relative">
-                <img src="./images/user-image.png" alt="" class="w-64 sm:w-80 rounded-3xl max-w-none">
-
-                <div
-                    class="bg-white w-1/2 aspect-square absolute right-0 bottom-0 rounded-full translate-x-1/4 translate-y-1/3 shadow-[0_4px_55px_rgba(149,0,162,0.15)] flex items-center justify-center]">
-                    <img src="./images/circular-text.png" alt="" class="w-full animate-spin_slow">
-                    <img src="./images/dev-icon.png" alt=""
-                        class="w-1/4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+    <main>
+        <header class="hero container" id="top">
+            <div class="hero-copy">
+                <p class="eyebrow">Information Technology Graduate · India</p>
+                <h1>Building useful products with <span class="gradient-text">Java &amp; web technologies.</span></h1>
+                <p class="hero-description">
+                    I’m Abhigyan, a Java and full-stack developer who enjoys turning ideas into practical web applications.
+                    I’m interested in backend engineering, clean user experiences, and solving problems through code.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="./images/Abhigyan.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="social-row" aria-label="Social links">
+                    <a href="https://github.com/AbhigyanLabs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/abhigyan47/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://leetcode.com/u/AbhigyanLabs/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+                    <a href="mailto:abhigyansingh47@gmail.com">Email ↗</a>
                 </div>
             </div>
-            <div class="flex-1">
-                <p class="mb-5 max-w-2xl font-Ovo">I’m an Information Technology graduate from G. L. Bajaj Institute
-                    of Technology &amp; Management. I build web applications using JavaScript, React, Next.js, and
-                    backend technologies, while strengthening my Java and data structures skills. I care about writing
-                    practical, maintainable code and creating clear, useful user experiences.</p>
-                <div class="mb-10 max-w-2xl rounded-xl border border-gray-300 p-5 dark:border-white/30">
-                    <p class="text-sm font-semibold text-gray-500 dark:text-white/60">PROFESSIONAL EXPERIENCE</p>
-                    <p class="mt-1 font-semibold text-gray-800 dark:text-white">Associate Solution Engineer Intern · FarEye Technologies</p>
-                    <p class="text-sm text-gray-600 dark:text-white/70">January 2026 – July 2026</p>
+
+            <div class="hero-visual">
+                <div class="photo-glow"></div>
+                <div class="photo-frame">
+                    <img src="./images/profile-img.png" alt="Portrait of Abhigyan Singh">
                 </div>
-                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
-                    <li
-                        class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50">
-                        <img src="./images/code-icon.png" alt="" class="w-7 mt-3 dark:hidden">
-                        <img src="./images/code-icon-dark.png" alt="" class="w-7 mt-3 hidden dark:block">
-                        <h3 class="my-4 font-semibold text-gray-700
-                        dark:text-white">Languages</h3>
-                        <p class="text-gray-600 text-sm dark:text-white/80">Java, JavaScript, Python, SQL, HTML, CSS,
-                            React, Next.js, Tailwind CSS</p>
-                    </li>
-
-                    <li
-                        class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50">
-
-                        <img src="./images/edu-icon.png" alt="" class="w-7 mt-3 dark:hidden">
-                        <img src="./images/edu-icon-dark.png" alt="" class="w-7 mt-3 hidden dark:block">
-
-                        <h3 class="my-4 font-semibold text-gray-700 dark:text-white">Education</h3>
-                        <p class="text-gray-600 text-sm dark:text-white/80">B.Tech in Information Technology<br>G. L. Bajaj Institute of Technology &amp; Management · 2026</p>
-                    </li>
-                    <li
-                        class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50">
-
-                        <img src="./images/project-icon.png" alt="" class="w-7 mt-3 dark:hidden">
-                        <img src="./images/project-icon-dark.png" alt="" class="w-7 mt-3 hidden dark:block">
-
-                        <h3 class="my-4 font-semibold text-gray-700 dark:text-white dark:text-white">Projects</h3>
-                        <p class="text-gray-600 text-sm dark:text-white/80">SaaS products, full-stack web apps, and Java DSA practice.</p>
-                    </li>
-                </ul>
-                <h4 class="my-6 text-gray-700 font-Ovo dark:text-white/80">Tools I use :</h4>
-
-                <ul class="flex items-center gap-3 sm:gap-5">
-                    <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/vscode.png" alt="" class="w-5 sm:w-7">
-                    </li>
-                    <!-- <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/firebase.png" alt="" class="w-5 sm:w-7">
-                    </li> -->
-                    <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/mongodb.png" alt="" class="w-5 sm:w-7">
-                    </li>
-                    <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/github1.png" alt="" class="w-5 sm:w-7">
-                    </li>
-                    <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/git.png" alt="" class="w-5 sm:w-7">
-                    </li>
-                    <li
-                        class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500">
-                        <img src="./images/Vercel.png" alt="" class="w-5 sm:w-7">
-                    </li>
-                </ul>
+                <div class="float-card float-one">
+                    <span class="float-dot"></span>
+                    <span>Java + Full Stack<small>Development focus</small></span>
+                </div>
+                <div class="float-card float-two">
+                    <span aria-hidden="true">✦</span>
+                    <span>FarEye<small>Associate Solution Engineer Intern</small></span>
+                </div>
             </div>
-        </div>
-    </div>
+        </header>
 
-    <!-- Services -->
-    <div id="services" class="w-full px-[12%] py-10 scroll-mt-20">
-        <h4 class="text-center mb-2 text-lg font-Ovo">What I Work On</h4>
-        <h2 class="text-center text-5xl font-Ovo">Technical Focus</h2>
-        <p class="text-center max-w-2xl mx-auto mt-5 mb-12">I enjoy building reliable web applications, solving engineering problems, and learning new tools.</p>
+        <section class="quick-facts container" aria-label="Profile highlights">
+            <div class="fact">
+                <span class="fact-icon" aria-hidden="true">01</span>
+                <div><strong>B.Tech in Information Technology</strong><span>G. L. Bajaj Institute · Class of 2026</span></div>
+            </div>
+            <div class="fact">
+                <span class="fact-icon" aria-hidden="true">02</span>
+                <div><strong>FarEye Technologies</strong><span>Associate Solution Engineer Intern · 2026</span></div>
+            </div>
+            <div class="fact">
+                <span class="fact-icon" aria-hidden="true">03</span>
+                <div><strong>Build · Learn · Improve</strong><span>Web applications, backend logic, and Java DSA</span></div>
+            </div>
+        </section>
 
-        <div class="grid grid-cols-auto gap-6 my-10">
-            <div class="border border-gray-400 rounded-lg px-8 py-10 hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-darkHover dark:hover:shadow-white">
-                <img src="./images/web-icon.png" alt="" class="w-10">
-                <h3 class="text-lg my-4 text-gray-700 dark:text-white">Full-Stack Web Development</h3>
-                <p class="text-sm text-gray-600 leading-5 dark:text-white/80">Building responsive web applications with React, Next.js, JavaScript, Node.js, and modern UI tools.</p>
+        <section class="section container" id="about">
+            <div class="section-heading">
+                <p class="eyebrow">A little about me</p>
+                <h2>Curious by nature.<br><span class="gradient-text">Builder by practice.</span></h2>
+                <p>I like understanding how things work, breaking problems into smaller pieces, and turning the solution into something people can use.</p>
             </div>
-            <div class="border border-gray-400 rounded-lg px-8 py-10 hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-darkHover dark:hover:shadow-white">
-                <img src="./images/code-icon.png" alt="" class="w-10">
-                <h3 class="text-lg my-4 text-gray-700 dark:text-white">Backend Development</h3>
-                <p class="text-sm text-gray-600 leading-5 dark:text-white/80">Working with Java, Node.js, REST APIs, SQL, and MongoDB to build application logic and data-driven features.</p>
-            </div>
-            <div class="border border-gray-400 rounded-lg px-8 py-10 hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-darkHover dark:hover:shadow-white">
-                <img src="./images/project-icon.png" alt="" class="w-10">
-                <h3 class="text-lg my-4 text-gray-700 dark:text-white">Problem Solving</h3>
-                <p class="text-sm text-gray-600 leading-5 dark:text-white/80">Practising data structures and algorithms in Java, with a focus on clean logic, debugging, and efficient solutions.</p>
-            </div>
-            <div class="border border-gray-400 rounded-lg px-8 py-10 hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-darkHover dark:hover:shadow-white">
-                <img src="./images/ui-icon.png" alt="" class="w-10">
-                <h3 class="text-lg my-4 text-gray-700 dark:text-white">Cloud &amp; Deployment</h3>
-                <p class="text-sm text-gray-600 leading-5 dark:text-white/80">Using Git, GitHub, Vercel, and AWS services including EC2, EBS, and S3 in development and deployment workflows.</p>
-            </div>
-        </div>
 
-        <!-- my work -->
-        <div id="work" class="w-full px-[12%] py-10 scroll-mt-20">
-            <h4 class="text-center mb-2 text-lg font-Ovo">Selected Projects</h4>
-            <h2 class="text-center text-5xl font-Ovo">Things I’ve Built</h2>
-            <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">A selection of web applications and projects
-                that reflect my interests in full-stack development, useful tools, and problem solving.</p>
+            <div class="about-grid">
+                <article class="about-panel">
+                    <p>
+                        I’m an Information Technology graduate from G. L. Bajaj Institute of Technology &amp; Management.
+                        My development experience spans Java, JavaScript, React, Next.js, Node.js, and databases.
+                    </p>
+                    <p>
+                        I’ve worked on projects ranging from a SaaS image background-removal app to real-estate,
+                        weather, and productivity applications. Alongside project work, I practise data structures
+                        and algorithms in Java to keep improving my problem-solving fundamentals.
+                    </p>
+                    <p>
+                        I value readable code, thoughtful interfaces, steady learning, and building software that
+                        solves a clear problem.
+                    </p>
+                    <div class="about-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Full-Stack Development</span>
+                        <span class="tag">Backend Engineering</span>
+                        <span class="tag">Problem Solving</span>
+                    </div>
+                </article>
 
-            <div class="grid grid-cols-auto my-10 gap-5 dark:text-black">
-                <div class="aspect-square bg-[url('./images/work-1.png')] bg-no-repeat bg-cover bg-center rounded-lg relative group">
-                    <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                        <div>
-                            <h2 class="font-semibold">Novera</h2>
-                            <p class="text-sm text-gray-700">AI-powered image background removal</p>
-                            <a href="https://github.com/AbhigyanLabs/Novera" target="_blank" rel="noopener noreferrer" class="text-xs underline text-gray-600">Source code</a>
+                <div class="about-side" id="experience">
+                    <article class="info-panel">
+                        <p class="info-label">Professional experience</p>
+                        <h3>Associate Solution Engineer Intern</h3>
+                        <p class="meta">FarEye Technologies · January 2026 – July 2026</p>
+                        <p class="detail">Completed an internship in a product-focused technology environment, gaining professional experience as part of the solution engineering team.</p>
+                    </article>
+                    <article class="info-panel">
+                        <p class="info-label">Education</p>
+                        <h3>Bachelor of Technology · Information Technology</h3>
+                        <p class="meta">G. L. Bajaj Institute of Technology &amp; Management · 2022–2026</p>
+                        <p class="detail">Graduated in 2026 with a foundation in software development, programming, databases, and computer science.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="skills">
+            <div class="section-heading">
+                <p class="eyebrow">My toolkit</p>
+                <h2>Technologies I work with</h2>
+                <p>A practical mix of programming, frontend and backend technologies, databases, and development tools.</p>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <h3>Programming languages</h3>
+                    <div class="skill-chips">
+                        <span>Java</span><span>JavaScript</span><span>Python</span><span>SQL</span>
+                    </div>
+                </article>
+                <article class="skill-card">
+                    <h3>Frontend</h3>
+                    <div class="skill-chips">
+                        <span>HTML</span><span>CSS</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Framer Motion</span>
+                    </div>
+                </article>
+                <article class="skill-card">
+                    <h3>Backend &amp; databases</h3>
+                    <div class="skill-chips">
+                        <span>Node.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span>
+                    </div>
+                </article>
+                <article class="skill-card">
+                    <h3>Cloud &amp; developer tools</h3>
+                    <div class="skill-chips">
+                        <span>AWS EC2</span><span>AWS EBS</span><span>AWS S3</span><span>Git</span><span>GitHub</span><span>Postman</span><span>Vercel</span><span>Figma</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section container" id="work">
+            <div class="section-heading">
+                <p class="eyebrow">Selected work</p>
+                <h2>Projects that bring ideas to life</h2>
+                <p>Here are a few projects I’ve worked on. Explore the live version or browse the source code on GitHub.</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-visual" style="background-image: url('./images/work-1.png')">
+                        <span class="project-number">PROJECT 01</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-title-row"><h3>Novera</h3><span class="project-type">SaaS · AI Tool</span></div>
+                        <p>A background-removal application that helps users create and download transparent PNG images.</p>
+                        <div class="project-tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Clerk</span></div>
+                        <div class="project-links">
+                            <a href="https://bg-removal-gs-puce.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                            <a href="https://github.com/AbhigyanLabs/Novera" target="_blank" rel="noopener noreferrer">Source code ↗</a>
                         </div>
-                        <a href="https://bg-removal-gs-puce.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Novera live demo" class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                            <img src="./images/send-icon.png" alt="" class="w-5">
-                        </a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual" style="background-image: url('./images/work-3.png')">
+                        <span class="project-number">PROJECT 02</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-title-row"><h3>NovaEstate</h3><span class="project-type">Full-Stack Web</span></div>
+                        <p>A responsive real-estate application for exploring property listings and managing user profiles.</p>
+                        <div class="project-tags"><span>Next.js</span><span>JavaScript</span><span>Clerk</span><span>Tailwind CSS</span></div>
+                        <div class="project-links">
+                            <a href="https://nova-estate.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                            <a href="https://github.com/AbhigyanLabs/NovaEstate" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual" style="background-image: url('./images/work-2.png')">
+                        <span class="project-number">PROJECT 03</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-title-row"><h3>Nimbus</h3><span class="project-type">Weather App</span></div>
+                        <p>A minimal weather application that displays current conditions using the OpenWeatherMap API.</p>
+                        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Weather API</span></div>
+                        <div class="project-links">
+                            <a href="https://climacraft-one.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                            <a href="https://github.com/AbhigyanLabs/Nimbus" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual" style="background-image: url('./images/work-4.png')">
+                        <span class="project-number">PROJECT 04</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-title-row"><h3>Noteify</h3><span class="project-type">Productivity Tool</span></div>
+                        <p>A lightweight browser-based notes app that stores notes locally without requiring an account.</p>
+                        <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Local Storage</span></div>
+                        <div class="project-links">
+                            <a href="https://novento.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                            <a href="https://github.com/AbhigyanLabs/Noteify" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div style="display:flex; justify-content:center; margin-top:30px;">
+                <a class="button button-secondary" href="https://github.com/AbhigyanLabs?tab=repositories" target="_blank" rel="noopener noreferrer">View all GitHub repositories ↗</a>
+            </div>
+        </section>
+
+        <section class="section container" id="contact">
+            <div class="contact-panel">
+                <div class="contact-copy">
+                    <p class="eyebrow">Get in touch</p>
+                    <h2>Let’s build something <span class="gradient-text">meaningful.</span></h2>
+                    <p>Have a question, collaboration idea, or professional opportunity? Send me a message or connect through one of these links.</p>
+                    <div class="contact-detail">
+                        <a href="mailto:abhigyansingh47@gmail.com">abhigyansingh47@gmail.com ↗</a>
+                        <a href="https://www.linkedin.com/in/abhigyan47/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a>
+                        <a href="https://github.com/AbhigyanLabs" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
                     </div>
                 </div>
 
-                <div class="aspect-square bg-[url('./images/work-2.png')] bg-no-repeat bg-cover bg-center rounded-lg relative group">
-                    <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                        <div>
-                            <h2 class="font-semibold">Nimbus</h2>
-                            <p class="text-sm text-gray-700">Weather app with live API data</p>
-                            <a href="https://github.com/AbhigyanLabs/Nimbus" target="_blank" rel="noopener noreferrer" class="text-xs underline text-gray-600">Source code</a>
-                        </div>
-                        <a href="https://climacraft-one.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Nimbus live demo" class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                            <img src="./images/send-icon.png" alt="" class="w-5">
-                        </a>
+                <form class="contact-form" method="post" action="https://api.web3forms.com/submit">
+                    <input type="hidden" name="access_key" value="8e663516-4e43-43f8-8332-199be8aafb17">
+                    <input type="hidden" name="subject" value="New message from Abhigyan's portfolio">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+                        <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required>
                     </div>
-                </div>
-
-                <div class="aspect-square bg-[url('./images/work-3.png')] bg-no-repeat bg-cover bg-center rounded-lg relative group">
-                    <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                        <div>
-                            <h2 class="font-semibold">NovaEstate</h2>
-                            <p class="text-sm text-gray-700">Real-estate web application</p>
-                            <a href="https://github.com/AbhigyanLabs/NovaEstate" target="_blank" rel="noopener noreferrer" class="text-xs underline text-gray-600">Source code</a>
-                        </div>
-                        <a href="https://nova-estate.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open NovaEstate live demo" class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                            <img src="./images/send-icon.png" alt="" class="w-5">
-                        </a>
-                    </div>
-                </div>
-
-                <div class="aspect-square bg-gradient-to-br from-[#e0e7ff] via-[#c7d2fe] to-[#a5b4fc] rounded-lg relative group">
-                    <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                        <div>
-                            <h2 class="font-semibold">Noteify</h2>
-                            <p class="text-sm text-gray-700">Browser-based notes app</p>
-                            <a href="https://github.com/AbhigyanLabs/Noteify" target="_blank" rel="noopener noreferrer" class="text-xs underline text-gray-600">Source code</a>
-                        </div>
-                        <a href="https://novento.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Noteify live demo" class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                            <img src="./images/send-icon.png" alt="" class="w-5">
-                        </a>
-                    </div>
-                </div>
+                    <textarea name="message" placeholder="Tell me a little about your message..." aria-label="Your message" required></textarea>
+                    <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+                </form>
             </div>
-            <a href="https://github.com/AbhigyanLabs?tab=repositories" target="_blank" rel="noopener noreferrer"
-                class="w-max flex items-center justify-center gap-2 text-gray-700 border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto my-16 hover:bg-[#fcf3ff] duration-500 dark:text-white dark:border-white dark:hover:bg-darkHover">
-                Explore all projects
-                <img src="./images/right-arrow-bold.png" alt="" class="w-4 dark:hidden">
-                <img src="./images/right-arrow-bold-dark.png" alt="" class="w-4 hidden dark:block">
-            </a>
+        </section>
+    </main>
 
-        </div>
-        <!-- contact -->
-        <div id="contact"
-            class="w-full px-[12%] py-10 scroll-mt-20 bg-[url('./images/footer-bg-color.png')] bg-no-repeat bg-[length:90%_auto] bg-center dark:bg-none">
-            <h4 class="text-center mb-2 text-lg font-Ovo">Connect With Me</h4>
-            <h2 class="text-center text-5xl font-Ovo">Get in touch</h2>
-            <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">Have a project, opportunity, or question?
-                Send me a message and I’ll get back to you.</p>
-
-            <form method="post" action="https://api.web3forms.com/submit" class="max-w-2x1 mx-auto">
-
-                <input type="hidden" name="access_key" value="8e663516-4e43-43f8-8332-199be8aafb17">
-
-
-                <div class="grid grid-cols-auto gap-6 mt-10 mb-8">
-                    <input type="text" placeholder="Enter your name"
-                        class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/90"
-                        required name="name">
-
-                    <input type="email" placeholder="Enter your email"
-                        class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/90"
-                        required name="email">
-                </div>
-                <textarea rows="6" placeholder="Enter your message"
-                    class="w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6 dark:bg-darkHover/30 dark:border-white/90"
-                    required name="message"></textarea>
-                <button
-                    class="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover">
-                    Submit Now <img src="./images/right-arrow-white.png" alt="" class="w-4">
-                </button>
-            </form>
-        </div>
-
-        <!-- ---------Footer---------- -->
-        <div class="mt-20">
-            <div class="text-center">
-
-                <img src="./images/logo.png" alt="" class="w-36 mx-auto mb-2 dark:hidden">
-                <img src="./images/logo_dark.png" alt="" class="w-36 mx-auto mb-2 hidden dark:block">
-
-                <div class="w-max flex items-center gap-2 mx-auto">
-
-                    <img src="./images/mail_icon.png" alt="" class="w-6 dark:hidden">
-                    <img src="./images/mail_icon_dark.png" alt="" class="w-6 hidden dark:block">
-
-                    <a href="mailto:abhigyansingh47@gmail.com">abhigyansingh47@gmail.com</a>
-                </div>
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>
+                <div class="footer-brand">Abhigyan Singh</div>
+                <div class="footer-note">Java · Full-Stack Development · Always learning</div>
             </div>
-            <div class="text-center sm:flex items-center justify-between border-t border-gray-400 mx[10%] mt-12 py-6">
-                <p>© 2026 Abhigyan Singh. All rights reserved.</p>
-                <ul class="flex items-center gap-10 justify-center mt-4 sm:mt-0">
-                    <li>
-                        <a href="https://leetcode.com/u/AbhigyanLabs/">Leetcode</a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/abhigyan47/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/abhigyan.47/">Instagram</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/AbhigyanLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    </li>
-                </ul>
+            <div class="footer-links">
+                <a href="https://github.com/AbhigyanLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/abhigyan47/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://leetcode.com/u/AbhigyanLabs/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                <a href="mailto:abhigyansingh47@gmail.com">Email</a>
             </div>
+            <div class="footer-note">© 2026 Abhigyan Singh</div>
         </div>
-        <script src="./script.js"></script>
+    </footer>
+
+    <script src="./script.js"></script>
 </body>
-
 </html>
