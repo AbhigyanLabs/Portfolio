@@ -36,7 +36,7 @@
 //     if(document.documentElement.classList.contains('dark')) {
 //     localStorage.theme = 'dark';
 //     }else{
-//     localStorage.theme = 'lig'
+//     localStorage.theme = 'light'
 //     }
 // } 
 
