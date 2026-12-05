@@ -1,40 +1,44 @@
+# Abhigyan Singh | Developer Portfolio
 
+Personal portfolio showcasing my background, technical skills, selected projects, and contact information.
 
-# 🌐 Abhigyan Singh — Developer Portfolio 🚀
+## Live Website
 
-Welcome to my **personal portfolio website** — a digital space where code meets creativity! 🎨💻
-Crafted with **HTML**, **CSS**, and **JavaScript**, this portfolio is a reflection of my work, skills, and journey as a tech enthusiast from GL Bajaj Institute. 🎓🧠
+**[Visit my portfolio](https://portfolio-zeta-lime-73.vercel.app)**
 
----
+## About
 
-## 🔥 What’s Inside?
+I'm an Information Technology graduate from G. L. Bajaj Institute of Technology & Management (2026), interested in Java, backend development, and full-stack web applications.
 
-🧑‍💻 **About Me** – Who I am, what I do, and what I love (hint: it’s code!)
-🛠️ **Skills** – Frontend, backend, tools & technologies I work with
-📂 **Projects** – A showcase of cool stuff I’ve built
-📞 **Contact Me** – Let's collaborate, connect, or just chat tech ☕
+I completed an Associate Solution Engineer internship at FarEye Technologies from January to July 2026.
 
----
+## Featured Projects
 
-## 💡 Features
+| Project | Description | Links |
+|---|---|---|
+| Novera | SaaS application for removing image backgrounds and downloading transparent PNGs. | [Live](https://bg-removal-gs-puce.vercel.app) · [Code](https://github.com/AbhigyanLabs/Novera) |
+| NovaEstate | Responsive real-estate web application. | [Live](https://nova-estate.vercel.app) · [Code](https://github.com/AbhigyanLabs/NovaEstate) |
+| Nimbus | Minimal weather application powered by the OpenWeatherMap API. | [Live](https://climacraft-one.vercel.app) · [Code](https://github.com/AbhigyanLabs/Nimbus) |
+| Noteify | Browser-based notes application using local storage. | [Live](https://novento.vercel.app) · [Code](https://github.com/AbhigyanLabs/Noteify) |
 
-✨ Fully Responsive – Smooth experience on desktop, tablet, or mobile
-⚙️ Clean UI – Minimalist design with professional aesthetics
-🌍 Live Deployment – Hosted online for instant access
-🔗 GitHub Integration – Repositories linked to explore codebases
+## Tech Stack
 
----
+- **Languages:** Java, JavaScript, Python, SQL
+- **Frontend:** HTML, CSS, React, Next.js, Tailwind CSS
+- **Backend:** Node.js
+- **Databases:** MySQL, MongoDB
+- **Cloud & Deployment:** AWS (EC2, EBS, S3), Vercel
+- **Tools:** Git, GitHub, Postman, Figma
 
-## 🚀 Tech Stack
+## Built With
 
-* HTML5
-* CSS3 (with media queries for responsiveness)
-* JavaScript ES6
+- HTML5
+- Tailwind CSS
+- JavaScript
 
----
+## Connect
 
-## 🧭 Explore the Live Site
-
-👉 [Visit Portfolio Website](https://your-portfolio.vercel.app)
-
----
+- [LinkedIn](https://www.linkedin.com/in/abhigyan47/)
+- [GitHub](https://github.com/AbhigyanLabs)
+- [LeetCode](https://leetcode.com/u/AbhigyanLabs/)
+- [Email](mailto:abhigyansingh47@gmail.com)
